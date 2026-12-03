@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { Building2, Check, Search, Users } from "lucide-react";
+import { ArrowRight, Building2, Check, Search, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -10,7 +11,7 @@ const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const AUDIENCES = [
   {
-    id: "hr", icon: Building2, tab: "HR-Abteilungen",
+    id: "hr", icon: Building2, tab: "HR-Abteilungen", href: "/hr-abteilung", more: "Alles für HR-Abteilungen",
     title: "Stellen schneller besetzen.",
     lead: "Für Firmen, die selbst rekrutieren: Recruit24 erledigt die Vorarbeit rund um die Uhr – Ihr Team entscheidet, auch unterwegs.",
     points: [
@@ -22,7 +23,7 @@ const AUDIENCES = [
     chips: ["Arbeitet mit Ihrem ATS", "Rollen für HR, Linie und Geschäftsleitung", "revDSG & DSGVO"],
   },
   {
-    id: "agency", icon: Users, tab: "Personalvermittler & Headhunter",
+    id: "agency", icon: Users, tab: "Personalvermittler & Headhunter", href: "/personalberatung", more: "Alles für Personalberatungen",
     title: "Mehr Mandate mit demselben Team.",
     lead: "Für Personalvermittler, Temporärbüros und Headhunter: Recruit24 übernimmt die Erstqualifikation – Ihre Beraterinnen und Berater die Beziehungen.",
     points: [
@@ -57,6 +58,7 @@ export function AudienceTabs() {
           <div className="mt-7 flex flex-wrap gap-2">
             {a.chips.map((c) => <span key={c} className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[13px] font-medium text-slate-700">{c}</span>)}
           </div>
+          <Link href={a.href} className="mt-8 inline-flex h-11 items-center gap-2 rounded-xl bg-night px-5 text-[15px] font-semibold text-white transition hover:bg-night/90">{a.more} <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
           {a.points.map(([t, d], k) => (
