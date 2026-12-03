@@ -15,7 +15,7 @@ import { OVERAGE_CENTS, PHONE_MINUTES_PER_APPLICATION, PLANS, applicationsLabel,
 import { SHOW_PRICES, SITE_ONLY } from "@/lib/site";
 import { StartButtons } from "@/components/marketing/cta";
 import { HERO } from "@/components/marketing/story-texts";
-import { MobileShowcase, Promises, SECTION, SectionHead } from "@/components/marketing/sections";
+import { FounderSection, MobileShowcase, Promises, SECTION, SectionHead } from "@/components/marketing/sections";
 import { ReferenceShowcase } from "@/components/marketing/reference-showcase";
 import { cn } from "@/lib/utils";
 
@@ -266,7 +266,12 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Preise (hidden for now, see SHOW_PRICES) */}
+      {/* Wer dahinter steht */}
+      <section id="ueber-uns" className="scroll-mt-16 border-t border-slate-200 bg-[#F8F9FB]">
+        <div className={SECTION}><FounderSection /></div>
+      </section>
+
+      {/* Preise (can be hidden with NEXT_PUBLIC_SHOW_PRICES=0) */}
       {SHOW_PRICES && (
       <section id="preise" className="scroll-mt-16 border-t border-slate-200 bg-white">
         <div className={SECTION}>
@@ -276,7 +281,7 @@ export default function LandingPage() {
             const hot = p.id === "GROWTH";
             return (
               <div key={p.id} style={stagger(k)} className={cn("relative flex flex-col rounded-3xl border p-7", hot ? "border-night bg-night text-white shadow-[0_40px_80px_-40px_rgba(20,24,36,0.6)]" : "border-slate-200 bg-white")}>
-                {hot && <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-brand-500 to-[#F97A3A] px-3 py-1 text-[12px] font-semibold text-white">Am beliebtesten</span>}
+                {hot && <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-brand-500 to-[#F97A3A] px-3 py-1 text-[12px] font-semibold text-white">Empfohlen</span>}
                 <p className={cn("text-[17px] font-semibold", hot ? "text-white" : "text-ink")}>{p.name}</p>
                 <p className={cn("mt-1.5 min-h-[44px] text-[14px] leading-snug", hot ? "text-white/65" : "text-slate-500")}>{p.tagline}</p>
                 <p className={cn("mt-4 rounded-xl px-3 py-2 text-[14px] font-semibold", hot ? "bg-white/10 text-white" : "bg-brand-50 text-brand-800")}>{applicationsLabel(p)}</p>

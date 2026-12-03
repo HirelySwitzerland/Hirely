@@ -1,6 +1,8 @@
 import Image from "next/image";
-import { ArrowRight, Bell, Check, Clock3, HeartHandshake, Smartphone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Bell, Building2, Check, Clock3, HeartHandshake, Smartphone } from "lucide-react";
 import type { ReactNode } from "react";
+import { COMPANY } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 /* Shared building blocks of the marketing page, so every section is set the same way. */
@@ -114,6 +116,47 @@ export function MobileShowcase() {
             <span className="block text-[13px] text-slate-600">Roman Egli · Servicetechniker/in</span>
             <span className="mt-0.5 block text-[12px] text-slate-400">Sonntag, 21:27 · Bericht bereit</span>
           </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ───────────── who is behind Recruit24 ───────────── */
+
+const FOUNDER_POINTS = [
+  "Schweizer Firma mit Sitz in Rüthi SG, im St. Galler Rheintal",
+  "Einrichtung und Schulung machen wir persönlich mit Ihnen",
+  "Ihre Rückmeldungen fliessen direkt in die Weiterentwicklung",
+];
+
+export function FounderSection() {
+  return (
+    <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="sd-rise mx-auto w-full max-w-[420px] lg:col-span-5">
+        <div className="relative aspect-square overflow-hidden rounded-[28px] shadow-[0_40px_80px_-45px_rgba(20,24,36,0.55)]">
+          <Image src="/team/kevin-duranovic.webp" alt="Kevin Duranovic, Gründer von Recruit24" fill sizes="(min-width: 1024px) 420px, 90vw" className="object-cover" />
+        </div>
+      </div>
+      <div className="lg:col-span-7">
+        <SectionHead left eyebrow="Wer dahinter steht" title="Ein Name, eine Adresse, ein Ansprechpartner." />
+        <blockquote className="sd-rise mt-8 border-l-2 border-brand-500 pl-5 text-[18px] leading-relaxed text-slate-700">
+          «Ich habe Recruit24 gebaut, weil gute Bewerbungen zu oft tagelang liegen bleiben – nicht aus Desinteresse, sondern weil im Recruiting so viel Routine steckt. Mein Hintergrund ist das Labor: Als Chemielaborant habe ich gelernt, sauber zu arbeiten und jedes Ergebnis zu belegen. Genau so arbeitet Recruit24: Jede Aussage hat eine Fundstelle, und entscheiden tut immer ein Mensch.»
+        </blockquote>
+        <p className="sd-rise mt-5 text-[16px] font-semibold text-ink">Kevin Duranovic <span className="font-normal text-slate-500">· Gründer von Recruit24</span></p>
+        <ul className="sd-stagger mt-7 space-y-3">
+          {FOUNDER_POINTS.map((x, k) => (
+            <li key={x} style={{ "--i": k } as React.CSSProperties} className="flex gap-3.5 text-[16px] leading-relaxed text-slate-700">
+              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700"><Check className="h-3.5 w-3.5" /></span>{x}
+            </li>
+          ))}
+        </ul>
+        <div className="sd-rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/demo" className="inline-flex h-11 items-center gap-2 rounded-xl bg-night px-5 text-[15px] font-semibold text-white transition hover:bg-night/90">Lernen Sie mich in einer Demo kennen<ArrowRight className="h-4 w-4" /></Link>
+          <p className="flex items-start gap-2 text-[13px] leading-relaxed text-slate-500">
+            <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
+            <span>{COMPANY.name} · {COMPANY.street}, {COMPANY.city} · UID {COMPANY.uid} · <Link href="/impressum" className="underline-offset-2 hover:text-ink hover:underline">Impressum</Link></span>
+          </p>
         </div>
       </div>
     </div>

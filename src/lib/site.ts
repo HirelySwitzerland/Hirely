@@ -14,8 +14,8 @@ export const DEMO_EMAIL = "demo@recruit24.ch";
 export function isLockedDemoAccount(email: string) {
   return PUBLIC_DEMO && email.toLowerCase() === DEMO_EMAIL;
 }
-/** Prices on the public website (section, menu and footer). Hidden until NEXT_PUBLIC_SHOW_PRICES=1. */
-export const SHOW_PRICES = process.env.NEXT_PUBLIC_SHOW_PRICES === "1";
+/** Prices on the public website (section, menu and footer). Shown unless NEXT_PUBLIC_SHOW_PRICES=0. */
+export const SHOW_PRICES = process.env.NEXT_PUBLIC_SHOW_PRICES !== "0";
 /** Public contact address shown on the website (imprint, privacy notice, fallback for the demo form). */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hallo@recruit24.ch";
 export const SITE_URL = "https://recruit24.ch";
