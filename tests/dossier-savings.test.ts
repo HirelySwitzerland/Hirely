@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { dossierRef, makeScrubber } from "../src/lib/dossier";
-import { DEFAULT_VACANCY, SAVED_MIN, calculateSavings, chfRound, swissInt, vacancyCost } from "../src/lib/savings";
+import { DEFAULT_VACANCY, SAVED_MIN, calculateSavings, chfRound, roundChf, swissInt, vacancyCost } from "../src/lib/savings";
 
 test("the anonymised dossier hides names, employers, places and contact data", () => {
   const scrub = makeScrubber([
@@ -28,6 +28,8 @@ test("the savings calculator counts only the time HR no longer spends", () => {
   assert.equal(custom.rows.find((x) => x.key === "interview")!.savedHours, 0);
   assert.equal(swissInt(30620), "30’620");
   assert.equal(chfRound(2547), "CHF 2’550");
+  // the year on screen is 12 × the month on screen (1’787.50 shows as 1’790 → 21’480, not 21’450)
+  assert.equal(roundChf(1787.5) * 12, 21480);
 });
 
 test("an open position costs what the person would create minus the salary saved", () => {

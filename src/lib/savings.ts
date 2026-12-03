@@ -61,7 +61,9 @@ export function calculateSavings({ applications, interviewShare, hourlyChf, minu
 export const swissInt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "’");
 /** «0.4» – one decimal, Swiss decimal point. */
 export const swissOneDecimal = (n: number) => String(Math.round(n * 10) / 10);
-export const chfRound = (n: number) => `CHF ${swissInt(n >= 1000 ? Math.round(n / 10) * 10 : n)}`;
+/** Francs as shown: to the nearest 10 from CHF 1’000, else to the franc. */
+export const roundChf = (n: number) => (n >= 1000 ? Math.round(n / 10) * 10 : Math.round(n));
+export const chfRound = (n: number) => `CHF ${swissInt(roundChf(n))}`;
 
 /* ───────────── cost of an open position ───────────── */
 

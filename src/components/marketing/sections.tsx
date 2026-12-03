@@ -41,7 +41,7 @@ const PROMISES = [
   },
   {
     icon: Smartphone, title: "Überall erreichbar",
-    text: "Wer bereit ist, den Bericht und die Aufnahme sehen Sie auch unterwegs. Einladen geht mit einem Tipp – ohne App-Installation.",
+    text: "Bericht und Aufnahme sehen Sie auch unterwegs. Einladen geht mit einem Tipp – ohne App-Installation.",
     fact: "Computer, Tablet und Handy", href: "#mobil",
   },
 ];

@@ -235,6 +235,7 @@ export default function LandingPage() {
             lead="Zuerst, was Studien zeigen. Dann rechnen Sie selbst – vorsichtig, und jede Annahme können Sie aufklappen."
           />
           <div className="sd-rise mt-16"><StudyFacts /></div>
+          <p className="sd-rise mx-auto mt-6 max-w-3xl text-center text-[14px] leading-relaxed text-slate-500">Die Studien zeigen, warum Tempo zählt. Die Ersparnis in Franken rechnet nicht mit Studienwerten, sondern mit Minuten pro Arbeitsschritt – Sie sehen und ändern sie im Rechner.</p>
           <p className="sd-rise mt-20 text-center text-[26px] font-semibold tracking-[-0.02em] text-ink">Und was heisst das für Ihr Team?</p>
           <div className="sd-tilt mt-8"><SavingsCalculator /></div>
         </div>

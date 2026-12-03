@@ -5,7 +5,7 @@ import { ArrowDown, ChevronDown, Clock3, RotateCcw, SlidersHorizontal } from "lu
 import { cn } from "@/lib/utils";
 import {
   DEFAULT_HOURLY_CHF, DEFAULT_VACANCY, SAVING_STEPS, VALUE_FACTORS, WORKDAYS_PER_YEAR,
-  calculateSavings, chfRound, swissInt, swissOneDecimal, vacancyCost, type SavingStep,
+  calculateSavings, chfRound, roundChf, swissInt, swissOneDecimal, vacancyCost, type SavingStep,
 } from "@/lib/savings";
 
 type Minutes = Record<SavingStep["key"], { manual: number; left: number }>;
@@ -45,7 +45,7 @@ export function SavingsCalculator() {
 
         <div className="flex flex-col rounded-2xl bg-night p-6 text-white sm:p-8">
           <p className="text-[14px] text-white/60">Ihr Team gewinnt pro Jahr etwa</p>
-          <p className="mt-2 whitespace-nowrap text-[44px] font-semibold leading-none tracking-[-0.04em] text-[#FDB48C] tabular-nums sm:text-[64px]">{chfRound(r.savedChfYear)}</p>
+          <p className="mt-2 whitespace-nowrap text-[44px] font-semibold leading-none tracking-[-0.04em] text-[#FDB48C] tabular-nums sm:text-[64px]">{chfRound(roundChf(r.savedChfMonth) * 12)}</p>
           <p className="mt-3 text-[15px] leading-relaxed text-white/75">
             <span className="font-semibold text-white">{hrs(r.savedHours)} Stunden pro Monat</span> – rund {swissOneDecimal(r.workdays)} Arbeitstage, die für Gespräche frei werden.
           </p>
@@ -55,7 +55,7 @@ export function SavingsCalculator() {
 
           <div className="mt-7 space-y-2.5 border-t border-white/10 pt-6 text-[13px]">
             <p className="text-[14px] text-white/60">Bis zum Vorstellungsgespräch</p>
-            <DayBar label={vac.todayDays === DEFAULT_VACANCY.todayDays ? "Heute (Studie)" : "Heute"} days={vac.todayDays} width={100} className="bg-white/25" />
+            <DayBar label={vac.todayDays === DEFAULT_VACANCY.todayDays ? "Heute (Annahme)" : "Heute"} days={vac.todayDays} width={100} className="bg-white/25" />
             <DayBar label="Mit Recruit24" days={vac.r24Days} width={vac.todayDays ? (vac.r24Days / vac.todayDays) * 100 : 0} className="bg-gradient-to-r from-[#E8692A] to-[#FDB48C]" />
             {v.calendarDays > 0 && <p className="pt-1 leading-relaxed text-white/70"><span className="font-semibold text-white">{v.calendarDays} Tage schneller.</span> Das zählt: 58 % der Arbeitnehmenden in der Schweiz verlieren das Interesse, wenn der Prozess zu lange dauert.</p>}
           </div>
@@ -102,7 +102,7 @@ export function SavingsCalculator() {
             <p className="text-[14px] tabular-nums text-slate-600">{hrs(r.beforeHours)} Std. → {hrs(r.afterHours)} Std.</p>
             <div className="flex items-baseline justify-between gap-3 md:block md:text-right">
               <span className="text-[15px] font-semibold tabular-nums text-ink">{hrs(r.savedHours)} Std.</span>
-              <span className="text-[13px] font-medium tabular-nums text-[#C2551F] md:block">{chfRound(r.savedChfMonth)}</span>
+              <span className="text-[13px] font-medium tabular-nums text-[#C2551F] md:block">{chfRound(roundChf(r.savedChfMonth))}</span>
             </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export function SavingsCalculator() {
           <div className="space-y-7">
             <Slider label="Stellen, die Sie pro Jahr besetzen" value={vac.hires} min={1} max={200} step={1} onChange={setV("hires")} />
             <Slider label="Jahreslohn einer typischen Stelle" hint="Brutto – Schweizer Medianlohn rund CHF 87’000" value={vac.salary} min={50_000} max={250_000} step={5_000} onChange={setV("salary")} prefix="CHF " />
-            <Slider label="Tage bis zum Vorstellungsgespräch – heute" hint="Studie: Ø 20 Tage nach der Bewerbung" value={vac.todayDays} min={5} max={60} step={1} onChange={setV("todayDays")} />
+            <Slider label="Tage bis zum Vorstellungsgespräch – heute" hint="Annahme: Ø 20 Tage (Auswertung aus Deutschland) – Ihr eigener Wert ist besser" value={vac.todayDays} min={5} max={60} step={1} onChange={setV("todayDays")} />
             <Slider label="Tage bis zum Vorstellungsgespräch – mit Recruit24" hint="Vorabgespräch innert eines Tages, Ihr Entscheid, dann ein freier Termin in Ihrem Kalender" value={vac.r24Days} min={1} max={30} step={1} onChange={setV("r24Days")} />
             <div>
               <p className="text-[15px] font-medium text-ink">Was eine Person erwirtschaftet</p>
@@ -135,7 +135,7 @@ export function SavingsCalculator() {
             <p className="mt-2 text-[44px] font-semibold leading-none tracking-[-0.03em] text-ink tabular-nums">{chfRound(v.perDay)}</p>
             <div className="mt-6 space-y-2 border-t border-[#F6D3BF] pt-5 text-[14px] text-slate-700">
               <p className="flex justify-between gap-4"><span>{v.calendarDays} Tage früher ≈ {swissOneDecimal(v.workdays)} Arbeitstage</span><span className="whitespace-nowrap font-medium tabular-nums text-ink">{chfRound(v.perHire)} pro Stelle</span></p>
-              <p className="flex justify-between gap-4"><span>× {swissInt(vac.hires)} Stellen pro Jahr</span><span className="whitespace-nowrap font-semibold tabular-nums text-[#C2551F]">{chfRound(v.perYear)} pro Jahr</span></p>
+              <p className="flex justify-between gap-4"><span>× {swissInt(vac.hires)} Stellen pro Jahr</span><span className="whitespace-nowrap font-semibold tabular-nums text-[#C2551F]">{chfRound(roundChf(v.perHire) * vac.hires)} pro Jahr</span></p>
             </div>
           </div>
         </div>
@@ -150,10 +150,10 @@ export function SavingsCalculator() {
 /* ───────────── the three study figures that matter ───────────── */
 
 type Region = "Schweiz" | "Deutschland" | "International";
-export const STUDIES: { n: string; t: string; use: string; src: string; href: string; region: Region }[] = [
-  { n: "58 %", region: "Schweiz", t: "der Arbeitnehmenden verlieren ganz das Interesse an einer Stelle, sobald der Bewerbungsprozess zu lange dauert.", use: "Darum zeigt der Rechner die Tage bis zum Gespräch.", src: "Robert Half, Arbeitsmarktstudie 2017, 500 Arbeitnehmende", href: "https://www.roberthalf.com/ch/en/about/press/swiss-companies-risk-their-future-viability-because-application-processes-are-too-long" },
-  { n: "20 Tage", region: "Deutschland", t: "vergehen im Schnitt von der Bewerbung bis zum Vorstellungsgespräch. Für die Schweiz gibt es keine öffentliche Zahl.", use: "Im Rechner der Wert für «heute».", src: "SmartRecruiters, 5.1 Mio. Bewerbungen", href: "https://www.boerse-express.com/news/articles/gnw-news-laut-einer-analyse-von-smartrecruiters-dauert-es-in-deutschen-unternehmen-55-tage-um-eine-offene-stelle-zu-besetzen-750842" },
-  { n: "1 Tag", region: "International", t: "pro Woche – rund 20 % der Arbeitszeit – sparen Recruiting-Teams, die KI einsetzen.", use: "Im Rechner der Vergleich zu Ihrem Ergebnis.", src: "LinkedIn, Future of Recruiting 2025", href: "https://hrexecutive.com/how-to-harness-this-exciting-moment-of-change-for-ai-in-recruiting/" },
+export const STUDIES: { n: string; t: string; use: string; src: string; href: string; region: Region; year?: number }[] = [
+  { n: "58 %", region: "Schweiz", year: 2017, t: "der Arbeitnehmenden verlieren ganz das Interesse an einer Stelle, sobald der Bewerbungsprozess zu lange dauert.", use: "Darum zeigt der Rechner die Tage bis zum Gespräch.", src: "Robert Half, Arbeitsmarktstudie 2017, 500 Arbeitnehmende", href: "https://www.roberthalf.com/ch/en/about/press/swiss-companies-risk-their-future-viability-because-application-processes-are-too-long" },
+  { n: "20 Tage", region: "Deutschland", t: "vergehen im Schnitt von der Bewerbung bis zum Vorstellungsgespräch. Für die Schweiz gibt es keine öffentliche Zahl.", use: "Im Rechner die Annahme für «heute» – anpassbar.", src: "SmartRecruiters, 5.1 Mio. Bewerbungen", href: "https://www.boerse-express.com/news/articles/gnw-news-laut-einer-analyse-von-smartrecruiters-dauert-es-in-deutschen-unternehmen-55-tage-um-eine-offene-stelle-zu-besetzen-750842" },
+  { n: "1 Tag", region: "International", year: 2025, t: "pro Woche – rund 20 % der Arbeitszeit – sparen Recruiting-Teams, die KI einsetzen.", use: "Im Rechner der Vergleich zu Ihrem Ergebnis.", src: "LinkedIn, Future of Recruiting 2025", href: "https://hrexecutive.com/how-to-harness-this-exciting-moment-of-change-for-ai-in-recruiting/" },
 ];
 
 export function StudyFacts() {
@@ -163,7 +163,7 @@ export function StudyFacts() {
         <div key={f.n} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-6">
           <div className="flex items-start justify-between gap-3">
             <p className="text-[32px] font-semibold leading-none tracking-[-0.03em] text-ink">{f.n}</p>
-            <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium", f.region === "Schweiz" ? "bg-[#FDECEC] text-[#B42318]" : "bg-slate-100 text-slate-500")}>{f.region === "Schweiz" && <SwissFlag />}{f.region}</span>
+            <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-medium", f.region === "Schweiz" ? "bg-[#FDECEC] text-[#B42318]" : "bg-slate-100 text-slate-500")}>{f.region === "Schweiz" && <SwissFlag />}{f.region}{f.year ? ` · ${f.year}` : ""}</span>
           </div>
           <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-600">{f.t}</p>
           <p className="mt-4 flex items-center gap-1.5 text-[13px] font-medium text-[#C2551F]"><ArrowDown className="h-3.5 w-3.5 shrink-0" />{f.use}</p>
