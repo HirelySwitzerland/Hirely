@@ -26,6 +26,7 @@ const STORY_READY = fs.existsSync(path.join(process.cwd(), "public", "story", "h
 export const metadata = {
   title: { absolute: "Recruit24 – Recruiting rund um die Uhr, automatisiert" },
   description: "Recruit24 prüft jede Bewerbung, benotet Arbeitszeugnisse, führt das Vorabgespräch und vereinbart den Termin – rund um die Uhr. Mehr Zeit für das Wichtige, Entscheide auch unterwegs auf dem Handy. Für HR-Abteilungen, Personalvermittler und Headhunter in der Schweiz.",
+  alternates: { canonical: "/", languages: { "de-CH": "/", "fr-CH": "/fr" } },
 };
 
 const STEPS: StoryStep[] = [

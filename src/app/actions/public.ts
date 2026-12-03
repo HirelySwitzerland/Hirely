@@ -18,14 +18,30 @@ async function ip() {
   return (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
 }
 
+const DEMO_TEXT = {
+  de: {
+    tooMany: "Zu viele Anfragen. Bitte später erneut versuchen.", name: "Bitte geben Sie Ihren Namen ein.", email: "Bitte geben Sie eine gültige geschäftliche E-Mail ein.",
+    company: "Bitte geben Sie Ihre Firma ein.", failed: (to: string) => `Die Anfrage konnte gerade nicht gesendet werden. Bitte schreiben Sie uns direkt an ${to}.`,
+    thanks: "Vielen Dank! Wir melden uns innert eines Arbeitstags für einen Demo-Termin.",
+  },
+  fr: {
+    tooMany: "Trop de demandes. Veuillez réessayer plus tard.", name: "Veuillez indiquer votre nom.", email: "Veuillez indiquer une adresse e-mail professionnelle valide.",
+    company: "Veuillez indiquer votre entreprise.", failed: (to: string) => `La demande n’a pas pu être envoyée. Écrivez-nous directement à ${to}.`,
+    thanks: "Merci beaucoup ! Nous vous recontactons dans un délai d’un jour ouvrable pour fixer la démo.",
+  },
+};
+
 export async function requestDemo(_: ActionState, fd: FormData): Promise<ActionState> {
+  // the French demo page sends lang=fr: messages in French, and the team sees it in the e-mail
+  const lang = str(fd, "lang") === "fr" ? "fr" : "de";
+  const t = DEMO_TEXT[lang];
   try {
-    if (!rateLimit(`demo:${await ip()}`, 5, 3600_000).ok) return fail("Zu viele Anfragen. Bitte später erneut versuchen.");
+    if (!rateLimit(`demo:${await ip()}`, 5, 3600_000).ok) return fail(t.tooMany);
     const data = z
       .object({
-        name: z.string().min(2, "Bitte geben Sie Ihren Namen ein."),
-        email: z.string().email("Bitte geben Sie eine gültige geschäftliche E-Mail ein."),
-        company: z.string().min(2, "Bitte geben Sie Ihre Firma ein."),
+        name: z.string().min(2, t.name),
+        email: z.string().email(t.email),
+        company: z.string().min(2, t.company),
         employees: z.string().optional(),
         phone: z.string().optional(),
         message: z.string().max(2000).optional(),
@@ -34,27 +50,27 @@ export async function requestDemo(_: ActionState, fd: FormData): Promise<ActionS
     // Website-only deployment has no database: the request then goes out by e-mail only.
     let saved = false;
     if (!SITE_ONLY) {
-      await db.lead.create({ data });
+      await db.lead.create({ data: lang === "fr" ? { ...data, message: `[Französisch] ${data.message ?? ""}`.trim() } : data });
       saved = true;
     }
-    const mailed = await notifyLead(data);
-    if (!saved && !mailed) return fail(`Die Anfrage konnte gerade nicht gesendet werden. Bitte schreiben Sie uns direkt an ${CONTACT_EMAIL}.`);
-    return ok("Vielen Dank! Wir melden uns innert eines Arbeitstags für einen Demo-Termin.");
+    const mailed = await notifyLead(data, lang);
+    if (!saved && !mailed) return fail(t.failed(CONTACT_EMAIL));
+    return ok(t.thanks);
   } catch (e) {
     return toActionError(e);
   }
 }
 
 /** E-mails a demo request to the Recruit24 team via Resend (LEAD_EMAIL_TO, RESEND_API_KEY, EMAIL_FROM). */
-async function notifyLead(d: { name: string; email: string; company: string; employees?: string; phone?: string; message?: string }) {
+async function notifyLead(d: { name: string; email: string; company: string; employees?: string; phone?: string; message?: string }, lang: "de" | "fr" = "de") {
   const key = process.env.RESEND_API_KEY, to = process.env.LEAD_EMAIL_TO;
   if (!key || !to) return false;
-  const text = [`Name: ${d.name}`, `Firma: ${d.company}`, `E-Mail: ${d.email}`, `Telefon: ${d.phone || "–"}`, `Mitarbeitende: ${d.employees || "–"}`, "", d.message || "(keine Nachricht)"].join("\n");
+  const text = [...(lang === "fr" ? ["Anfrage über die französische Website – bitte auf Französisch antworten.", ""] : []), `Name: ${d.name}`, `Firma: ${d.company}`, `E-Mail: ${d.email}`, `Telefon: ${d.phone || "–"}`, `Mitarbeitende: ${d.employees || "–"}`, "", d.message || "(keine Nachricht)"].join("\n");
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.EMAIL_FROM || "Recruit24 <hallo@recruit24.ch>", to: to.split(",").map((x) => x.trim()), reply_to: d.email, subject: `Demo-Anfrage: ${d.company} (${d.name})`, text }),
+      body: JSON.stringify({ from: process.env.EMAIL_FROM || "Recruit24 <hallo@recruit24.ch>", to: to.split(",").map((x) => x.trim()), reply_to: d.email, subject: `Demo-Anfrage${lang === "fr" ? " (FR)" : ""}: ${d.company} (${d.name})`, text }),
     });
     if (!res.ok) console.error("[demo] Resend", res.status, (await res.text()).slice(0, 300));
     return res.ok;

@@ -75,6 +75,8 @@ Fenster A, noch vor dem Anmelden: `http://localhost:3000` (oder `recruit24.ch`, 
 - **Rechner** (oben im Menü «Ersparnis»): Zuerst die drei Studienzahlen. Satz: „58 % der Arbeitnehmenden in der Schweiz verlieren ganz das Interesse, wenn der Bewerbungsprozess zu lange dauert – und heute dauert es im Schnitt 20 Tage bis zum Vorstellungsgespräch.“
 - Darunter der Rechner: das Gegenüber nach Bewerbungen pro Monat fragen und den Regler einstellen. Bei «Kosten einer HR-Stunde» CHF 65 lassen (Medianlohn HR-Fachperson plus Sozialabgaben) oder den Wert der Firma nehmen. Satz: „Rund CHF 21’000 im Jahr an HR-Zeit – und fast zwei Wochen schneller beim Vorstellungsgespräch. Wir rechnen dabei vorsichtiger als die LinkedIn-Studie.“
 - Wenn jemand nachfragt: **«So rechnen wir – Schritt für Schritt»** aufklappen und mit **Annahmen anpassen** die Minuten gemeinsam ändern. **«Und was kostet eine offene Stelle?»** nur bei Interesse aufklappen.
+- Eigene Seiten je Publikum: **recruit24.ch/personalberatung** für Vermittler und Headhunter, **recruit24.ch/hr-abteilung** für Firmen. Oben schaltet ein Umschalter zwischen beiden um. Bei Vermittlern lieber direkt dort starten.
+- Für Gäste aus der Romandie: oben rechts **FR** – die Website auf Französisch (recruit24.ch/fr), mit eigenem Demo-Formular. Ehrlich sagen: Alles, was Bewerbende sehen, ist auf Französisch; die App fürs Team ist noch auf Deutsch.
 - Danach oben auf **Anmelden** und weiter mit Teil A.
 
 Am besten in Chrome oder Edge. Auf dem Handy und mit „Bewegung reduzieren“ zeigt die Website eine ruhigere Version.
