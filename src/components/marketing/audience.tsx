@@ -5,7 +5,7 @@ import {
   ArrowRight, Building2, CalendarCheck, Check, ClipboardCheck, FileSearch, FileText, Flag, FolderKanban, Link2, Phone, Plug,
   ScrollText, ShieldCheck, Smartphone, UserCheck, Users, type LucideIcon,
 } from "lucide-react";
-import { PLANS, applicationsLabel, chf } from "@/lib/billing";
+import { chfWhole, lowestMonthlyCents } from "@/lib/billing";
 import { SHOW_PRICES } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { StartButtons } from "./cta";
@@ -135,7 +135,6 @@ const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function AudiencePage({ id }: { id: AudienceId }) {
   const c = CONTENT[id];
-  const starter = PLANS.find((p) => p.monthlyCents);
   return (
     <main className="marketing-root">
       {/* Start */}
@@ -226,11 +225,11 @@ export function AudiencePage({ id }: { id: AudienceId }) {
           </div>
           <div className="sd-rise flex flex-col rounded-3xl bg-night p-8 text-white sm:p-10">
             <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-[#FDB48C]"><CalendarCheck className="h-6 w-6" /></span>
-            {SHOW_PRICES && starter?.monthlyCents ? (
+            {SHOW_PRICES ? (
               <>
-                <p className="mt-7 text-[24px] font-semibold tracking-[-0.01em]">Ab {chf(starter.monthlyCents, { decimals: false })} pro Monat</p>
-                <p className="mt-3 flex-1 text-[16px] leading-relaxed text-white/70">Paket {starter.name}: {applicationsLabel(starter)}. Preise in CHF, exkl. MwSt. Bei jährlicher Zahlung sparen Sie rund 17 %.</p>
-                <a href="/#preise" className="mt-7 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#FDB48C] hover:text-white">Alle Preise ansehen <ArrowRight className="h-4 w-4" /></a>
+                <p className="mt-7 text-[24px] font-semibold tracking-[-0.01em]">Ab {chfWhole(lowestMonthlyCents())} pro Monat</p>
+                <p className="mt-3 flex-1 text-[16px] leading-relaxed text-white/70">Klare Preise in Franken, exkl. MwSt. Welches Paket passt, rechnen wir in der Demo gemeinsam aus.</p>
+                <a href="/#preise" className="mt-7 inline-flex items-center gap-1.5 text-[15px] font-medium text-[#FDB48C] hover:text-white">Mehr zu den Preisen <ArrowRight className="h-4 w-4" /></a>
               </>
             ) : (
               <>

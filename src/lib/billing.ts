@@ -132,6 +132,16 @@ export function planById(id: string): Plan {
   return PLANS.find((p) => p.id === id) ?? PLANS[1];
 }
 
+/** Whole francs the Swiss way: «CHF 290.–». */
+export function chfWhole(cents: number): string {
+  return chf(cents, { decimals: false }) + ".–";
+}
+
+/** The lowest monthly price of a plan, for «ab CHF 290.–» on the website. */
+export function lowestMonthlyCents(): number {
+  return Math.min(...PLANS.flatMap((p) => (p.monthlyCents ? [p.monthlyCents] : [])));
+}
+
 export function chf(cents: number, opts: { decimals?: boolean } = {}): string {
   const v = cents / 100;
   return "CHF " + v.toLocaleString("de-CH", { minimumFractionDigits: opts.decimals === false ? 0 : 2, maximumFractionDigits: opts.decimals === false ? 0 : 2 });

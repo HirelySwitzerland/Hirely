@@ -11,7 +11,7 @@ import { SavingsCalculator, StudyFacts } from "@/components/marketing/savings-ca
 import { Film } from "@/components/marketing/film";
 import { type StoryStep } from "@/components/marketing/scroll-story";
 import { Hoerprobe } from "@/components/marketing/hoerprobe";
-import { OVERAGE_CENTS, PHONE_MINUTES_PER_APPLICATION, PLANS, applicationsLabel, chf, extraApplicationCents, setupLabel } from "@/lib/billing";
+import { chfWhole, lowestMonthlyCents } from "@/lib/billing";
 import { SHOW_PRICES, SITE_ONLY } from "@/lib/site";
 import { StartButtons } from "@/components/marketing/cta";
 import { HERO } from "@/components/marketing/story-texts";
@@ -54,6 +54,16 @@ const STEPS: StoryStep[] = [
     points: ["Google Kalender und Microsoft 365", "Erinnerung vor dem Gespräch", "Kein Hin und Her per E-Mail"],
     image: "/marketing/schritt-termin.webp", alt: "Terminwahl für das persönliche Gespräch mit freien Zeiten",
   },
+];
+
+/** What the smallest plan already includes (the Starter features of lib/billing, worded for the website). */
+const PRICE_POINTS = [
+  "Prüfung der ganzen Bewerbung mit Fundstellen",
+  "Arbeitszeugnisse mit Note (Schweizer Skala)",
+  "Schweiz-Check: Bewilligung, Abschlüsse, Eintritt",
+  "KI-Vorabgespräch am Telefon und im Browser",
+  "Kandidatendossier als PDF, auch anonymisiert",
+  "Karriereseite und E-Mail- & SMS-Automation",
 ];
 
 const NEVER = [
@@ -258,48 +268,34 @@ export default function LandingPage() {
         <div className={SECTION}><FounderSection /></div>
       </section>
 
-      {/* Preise (can be hidden with NEXT_PUBLIC_SHOW_PRICES=0) */}
+      {/* Preise: only the starting price (can be hidden with NEXT_PUBLIC_SHOW_PRICES=0) */}
       {SHOW_PRICES && (
       <section id="preise" className="scroll-mt-16 border-t border-slate-200 bg-white">
         <div className={SECTION}>
-        <SectionHead eyebrow="Preise" title="Klare Preise in Franken." lead={<>{SITE_ONLY ? "Preise in CHF, exkl. MwSt." : "14 Tage kostenlos testen, ohne Kreditkarte."} Bei jährlicher Zahlung sparen Sie rund 17 %.</>} />
-        <div className="sd-stagger mt-16 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {PLANS.map((p, k) => {
-            const hot = p.id === "GROWTH";
-            return (
-              <div key={p.id} style={stagger(k)} className={cn("relative flex flex-col rounded-3xl border p-7", hot ? "border-night bg-night text-white shadow-[0_40px_80px_-40px_rgba(20,24,36,0.6)]" : "border-slate-200 bg-white")}>
-                {hot && <span className="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-brand-500 to-[#F97A3A] px-3 py-1 text-[12px] font-semibold text-white">Empfohlen</span>}
-                <p className={cn("text-[17px] font-semibold", hot ? "text-white" : "text-ink")}>{p.name}</p>
-                <p className={cn("mt-1.5 min-h-[44px] text-[14px] leading-snug", hot ? "text-white/65" : "text-slate-500")}>{p.tagline}</p>
-                <p className={cn("mt-4 rounded-xl px-3 py-2 text-[14px] font-semibold", hot ? "bg-white/10 text-white" : "bg-brand-50 text-brand-800")}>{applicationsLabel(p)}</p>
-                <p className="mt-6 flex flex-wrap items-baseline gap-x-1.5">
-                  <span className={cn("whitespace-nowrap text-[36px] font-semibold tracking-[-0.03em]", hot ? "text-white" : "text-ink")}>{p.monthlyCents ? chf(p.monthlyCents, { decimals: false }) : "Auf Anfrage"}</span>
-                  {p.monthlyCents && <span className={cn("text-[14px]", hot ? "text-white/60" : "text-slate-500")}>/ Monat</span>}
+          <SectionHead eyebrow="Preise" title={<>Ab {chfWhole(lowestMonthlyCents())} pro Monat.</>} lead="Klare Preise in Franken. Welches Paket zu Ihnen passt, hängt davon ab, wie viele Bewerbungen Sie erhalten – das rechnen wir in der Demo gemeinsam aus." />
+          <div className="sd-rise mx-auto mt-16 grid max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_40px_80px_-50px_rgba(20,24,36,0.45)] lg:grid-cols-5">
+            <div className="p-8 sm:p-10 lg:col-span-3">
+              <p className="text-[17px] font-semibold text-ink">Schon im kleinsten Paket enthalten</p>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {PRICE_POINTS.map((f) => <li key={f} className="flex gap-2.5 text-[15px] leading-snug text-slate-600"><Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />{f}</li>)}
+              </ul>
+              <p className="mt-7 border-t border-slate-100 pt-5 text-[14px] leading-relaxed text-slate-500">Grössere Pakete für mehr Bewerbungen, mit Video-Interviews, ATS-Anbindung und Terminbuchung.</p>
+            </div>
+            <div className="flex flex-col justify-between gap-8 bg-night p-8 text-white sm:p-10 lg:col-span-2">
+              <div>
+                <p className="text-[14px] font-medium text-white/60">ab</p>
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
+                  <span className="whitespace-nowrap text-[48px] font-semibold leading-none tracking-[-0.03em]">{chfWhole(lowestMonthlyCents())}</span>
+                  <span className="text-[16px] text-white/60">pro Monat</span>
                 </p>
-                <p className={cn("mt-1 min-h-[20px] text-[13px]", hot ? "text-white/55" : "text-slate-500")}>{p.annualMonthlyCents ? `jährlich ${chf(p.annualMonthlyCents, { decimals: false })} / Monat` : "Auf Ihr Volumen zugeschnitten"}</p>
-                <p className={cn("min-h-[20px] text-[13px] font-medium", hot ? "text-white/75" : "text-slate-600")}>{setupLabel(p)}</p>
-                <Link
-                  href={p.id === "ENTERPRISE" || SITE_ONLY ? "/demo" : "/register"}
-                  className={cn("mt-6 inline-flex h-11 items-center justify-center rounded-xl text-[15px] font-semibold transition", hot ? "bg-white text-night hover:bg-brand-50" : "border border-slate-300 text-ink hover:border-slate-400 hover:bg-slate-50")}
-                >
-                  {p.id === "ENTERPRISE" ? "Kontakt aufnehmen" : SITE_ONLY ? "Demo vereinbaren" : "Kostenlos testen"}
-                </Link>
-                <ul className={cn("mt-7 flex-1 space-y-2.5 border-t pt-6 text-[14px]", hot ? "border-white/10 text-white/80" : "border-slate-100 text-slate-600")}>
-                  <li className={cn("font-medium", hot ? "text-white" : "text-ink")}>{p.positions ? `${p.positions} offene Stellen` : "Unbegrenzt Stellen"} · {p.seats ? `${p.seats} Benutzer` : "unbegrenzt Benutzer"}</li>
-                  {p.features.map((f) => (
-                    <li key={f} className="flex gap-2.5"><Check className={cn("mt-0.5 h-4 w-4 shrink-0", hot ? "text-brand-300" : "text-brand-600")} />{f}</li>
-                  ))}
-                </ul>
-                <p className={cn("mt-6 border-t pt-4 text-[12px] leading-relaxed", hot ? "border-white/10 text-white/50" : "border-slate-100 text-slate-500")}>
-                  {p.monthlyCents
-                    ? `Inklusive ${p.included.VOICE_MINUTES.toLocaleString("de-CH")} KI-Telefonminuten, ${p.included.VIDEO_INTERVIEWS.toLocaleString("de-CH")} Video-Interviews, ${p.included.CV_ANALYSES.toLocaleString("de-CH")} Auswertungen und ${p.included.SMS.toLocaleString("de-CH")} SMS pro Monat.`
-                    : "Telefonminuten, Video-Interviews, Auswertungen und SMS nach Bedarf."}
-                </p>
+                <p className="mt-5 text-[14px] leading-relaxed text-white/65">Preise in CHF, exkl. MwSt., zuzüglich einmalige Einrichtung mit Schulung. Bei jährlicher Zahlung rund 17 % günstiger.</p>
               </div>
-            );
-          })}
-        </div>
-        <p className="mt-8 text-center text-[13px] text-slate-500">Preise in CHF, exkl. MwSt. Die Anzahl Bewerbungen ist ein Richtwert: gerechnet mit {PHONE_MINUTES_PER_APPLICATION} Telefonminuten pro Bewerbung, weil rund 30 % der Bewerbenden ein Vorabgespräch von etwa 10 Minuten führen. Jede weitere Bewerbung über dem Paket kostet so im Schnitt rund {chf(extraApplicationCents())}. Die Einrichtung umfasst Stellen, Fragen, Kalender, Vorlagen und eine Schulung. Mehrverbrauch: {Object.values(OVERAGE_CENTS).map((o) => `${o.label} ${chf(o.cents)} / ${o.unit}`).join(" · ")}.</p>
+              <div className="flex flex-col gap-3">
+                <Link href={SITE_ONLY ? "/demo" : "/register"} className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white px-6 text-[16px] font-semibold text-night transition hover:bg-brand-50">{SITE_ONLY ? "Demo vereinbaren" : "14 Tage kostenlos testen"} <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/kontakt" className="text-center text-[14px] text-white/70 underline-offset-4 transition hover:text-white hover:underline">Frage zum Preis? Schreiben Sie uns.</Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       )}
