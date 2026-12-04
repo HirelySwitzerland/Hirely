@@ -155,7 +155,7 @@ export function FounderSection() {
           <Link href="/demo" className="inline-flex h-11 items-center gap-2 rounded-xl bg-night px-5 text-[15px] font-semibold text-white transition hover:bg-night/90">Lernen Sie mich in einer Demo kennen<ArrowRight className="h-4 w-4" /></Link>
           <p className="flex items-start gap-2 text-[13px] leading-relaxed text-slate-500">
             <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-            <span>{COMPANY.name} · {COMPANY.city} SG · UID {COMPANY.uid} · <Link href="/impressum" className="underline-offset-2 hover:text-ink hover:underline">Impressum</Link></span>
+            <span>{COMPANY.name} · {COMPANY.city} SG · UID {COMPANY.uid} · <Link href="/kontakt" className="underline-offset-2 hover:text-ink hover:underline">Kontakt</Link> · <Link href="/impressum" className="underline-offset-2 hover:text-ink hover:underline">Impressum</Link></span>
           </p>
         </div>
       </div>

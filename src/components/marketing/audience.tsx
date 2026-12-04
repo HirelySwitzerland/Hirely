@@ -252,7 +252,7 @@ export function AudiencePage({ id }: { id: AudienceId }) {
       <section className="bg-white">
         <div className={cn(SECTION, "grid gap-12 lg:grid-cols-12")}>
           <div className="lg:col-span-4">
-            <SectionHead left eyebrow="Häufige Fragen" title="Gut zu wissen." lead={<>Noch etwas offen? <Link href="/demo" className="font-medium text-brand-700 underline-offset-4 hover:underline">Sprechen Sie mit uns.</Link></>} />
+            <SectionHead left eyebrow="Häufige Fragen" title="Gut zu wissen." lead={<>Noch etwas offen? <Link href="/kontakt" className="font-medium text-brand-700 underline-offset-4 hover:underline">Schreiben Sie uns.</Link></>} />
           </div>
           <FaqList items={faqFor(c.faq)} className="lg:col-span-8" />
         </div>

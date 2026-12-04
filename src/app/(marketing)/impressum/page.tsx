@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LegalPage } from "@/components/marketing/legal";
 import { COMPANY, CONTACT_EMAIL } from "@/lib/site";
 
@@ -10,7 +11,7 @@ export default function ImpressumPage() {
         <h2>Anbieterin</h2>
         <p>Recruit24 ist ein Angebot von:</p>
         <p className="mt-3">{COMPANY.name}<br />{COMPANY.street}<br />{COMPANY.city}<br />{COMPANY.country}</p>
-        <p className="mt-3">E-Mail: <a href={`mailto:${CONTACT_EMAIL}`} className="link">{CONTACT_EMAIL}</a></p>
+        <p className="mt-3">Kontakt: über unser <Link href="/kontakt" className="link">Kontaktformular</Link>{CONTACT_EMAIL && <> oder per E-Mail an <a href={`mailto:${CONTACT_EMAIL}`} className="link">{CONTACT_EMAIL}</a></>}</p>
       </section>
       <section>
         <h2>Vertretungsberechtigte Person</h2>

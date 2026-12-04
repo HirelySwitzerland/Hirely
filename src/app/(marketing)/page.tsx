@@ -26,7 +26,7 @@ const STORY_READY = fs.existsSync(path.join(process.cwd(), "public", "story", "h
 export const metadata = {
   title: { absolute: "Recruit24 – Recruiting rund um die Uhr, automatisiert" },
   description: "Recruit24 prüft jede Bewerbung, benotet Arbeitszeugnisse, führt das Vorabgespräch und vereinbart den Termin – rund um die Uhr. Mehr Zeit für das Wichtige, Entscheide auch unterwegs auf dem Handy. Für HR-Abteilungen, Personalvermittler und Headhunter in der Schweiz.",
-  alternates: { canonical: "/", languages: { "de-CH": "/", "fr-CH": "/fr" } },
+  alternates: { canonical: "/" },
 };
 
 const STEPS: StoryStep[] = [
@@ -335,7 +335,7 @@ export default function LandingPage() {
       <section id="fragen" className="scroll-mt-16 bg-white">
         <div className={cn(SECTION, "grid gap-12 lg:grid-cols-12")}>
           <div className="lg:col-span-4">
-            <SectionHead left eyebrow="Häufige Fragen" title="Gut zu wissen." lead={<>Noch etwas offen? <Link href="/demo" className="font-medium text-brand-700 underline-offset-4 hover:underline">Sprechen Sie mit uns.</Link></>} />
+            <SectionHead left eyebrow="Häufige Fragen" title="Gut zu wissen." lead={<>Noch etwas offen? <Link href="/kontakt" className="font-medium text-brand-700 underline-offset-4 hover:underline">Schreiben Sie uns.</Link></>} />
           </div>
           <FaqList items={FAQ} className="lg:col-span-8" />
         </div>
